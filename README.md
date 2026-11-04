@@ -23,17 +23,6 @@ Versión web e interactiva de la *Hoja de ruta colaborativa para la apertura gub
 
   Las bibliotecas se descargan solo cuando alguien pide un archivo.
 
-## Publicarlo con GitHub Pages
-
-1. Crear un repositorio **público** (por ejemplo `hoja-de-ruta-estado-abierto`).
-2. Subir `index.html` y este `README.md` a la rama `main`.
-3. Ir a **Settings → Pages → Build and deployment**:
-   - En **Source**, elegir **Deploy from a branch**.
-   - Elegir la rama `main` y la carpeta `/ (root)`, y guardar.
-4. En uno o dos minutos el sitio queda en `https://USUARIO.github.io/hoja-de-ruta-estado-abierto/`.
-
-Para verlo en una computadora sin publicarlo, alcanza con abrir `index.html` en el navegador.
-
 ---
 
 Dirección Nacional de Políticas de Gobierno Abierto · Secretaría de Innovación, Ciencia y Tecnología · Jefatura de Gabinete de Ministros
