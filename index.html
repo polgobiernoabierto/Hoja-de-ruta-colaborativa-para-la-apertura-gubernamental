@@ -425,7 +425,16 @@ dialog.fx::backdrop{background:#212D51e0;backdrop-filter:blur(4px)}
 .tr-lab h3{font-weight:700;font-size:clamp(32px,4.4vw,62px);line-height:1;letter-spacing:-.015em;margin-top:10px;color:var(--tt);text-wrap:balance}
 .tr-lab h3 em{font-family:Lora,serif;font-weight:500}
 .tr-lab p{font-family:Lora,serif;font-style:italic;font-size:clamp(16px,1.5vw,20px);line-height:1.45;margin-top:14px;color:var(--tt);opacity:.82;max-width:40ch}
-.tr-lab .btn{width:auto;display:inline-flex;margin-top:22px;padding:12px 18px}
+.tr-lab .btn{width:auto;display:inline-flex;margin-top:22px;padding:12px 18px;background:var(--c);border-radius:99px;transition:filter .2s}
+.tr-lab .btn:hover{filter:brightness(1.12)}
+/* llegada: el círculo al final de la línea vuelve a la fase 1 */
+.tr-go{cursor:pointer;text-decoration:none;z-index:2}
+.tr-go::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--c);opacity:0;pointer-events:none}
+.tramo.on .tr-go::after{animation:stPulse 2.4s ease-out infinite}
+@keyframes stPulse{from{transform:scale(1);opacity:.75}to{transform:scale(1.75);opacity:0}}
+.tr-go:hover,.tramo:has(.tr-lab .btn:hover) .tr-go{transform:scale(1.18)}
+.tr-go:focus-visible{outline:3px solid var(--c);outline-offset:8px}
+@media (prefers-reduced-motion:reduce){.tramo.on .tr-go::after{animation:none}}
 /* recorrido de las fases (sección 03) */
 #chapters{position:relative;padding-left:76px}
 .vr{position:absolute;left:20px;top:0;bottom:0;width:24px;pointer-events:none}
@@ -620,7 +629,7 @@ footer{padding:28px 24px;font-size:12px;color:var(--muted);text-align:center}
 <div class="tramo" id="tr6" data-dir="1" style="--tb:var(--bg);--c:#436686" role="group" aria-labelledby="trh6">
   <svg aria-hidden="true"><defs><linearGradient id="trg6" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#EEAA5F"/><stop offset="1" stop-color="#436686"/></linearGradient></defs><path class="tr-plan"/><path class="tr-done" stroke="url(#trg6)"/></svg>
   <i class="tr-head" aria-hidden="true"></i>
-  <div class="tr-st" aria-hidden="true">↺</div>
+  <a class="tr-st tr-go" href="#f1" data-goto="f1" aria-label="Volver a la fase 1 · Diagnóstico"><span aria-hidden="true">↺</span></a>
   <div class="tr-lab"><small>Llegada</small><h3 id="trh6">Y vuelta a <em>empezar</em></h3><p>Las fases se retroalimentan: lo aprendido en el monitoreo alimenta un nuevo diagnóstico.</p><a class="btn" href="#f1" data-goto="f1">Volver a la fase 1 · Diagnóstico ↺</a></div>
 </div>
 <footer>Dirección Nacional de Políticas de Gobierno Abierto · Compromiso “Desarrollo de Capacidades para un Estado Abierto” · 6.º Plan de Acción Nacional 2025–2027</footer>
@@ -1384,8 +1393,9 @@ function vrLayout(){
 function layoutRoute(){TR.forEach(trLayout);hrLayout();vrLayout();routeScroll()}
 function routeScroll(){
   const vh=innerHeight,rm=RM.matches;
+  const rest=Math.max(0,document.documentElement.scrollHeight-vh-scrollY);
   const ps=TR.map(t=>{const g=t._g;if(!g)return 0;const top=t.getBoundingClientRect().top;
-    const A0=vh*.92-g.sy,A1=vh*.55-g.ey,p=rm?1:clamp01((A0-top)/(A0-A1));
+    const A0=vh*.92-g.sy,A1=Math.min(A0-1,Math.max(vh*.55-g.ey,top-rest)),p=rm?1:clamp01((A0-top)/(A0-A1));
     g.done.style.strokeDashoffset=g.L*(1-p);
     if(p>0&&p<.995){const pt=g.done.getPointAtLength(g.L*p);g.head.style.transform=`translate(${pt.x}px,${pt.y}px)`;g.head.style.opacity=1}else g.head.style.opacity=0;
     t.classList.toggle('on',p>=.995);return p});
